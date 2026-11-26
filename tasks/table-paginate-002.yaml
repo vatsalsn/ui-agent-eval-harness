@@ -1,0 +1,14 @@
+id: table-paginate-002
+goal: "In the Team Directory table, find and select 'George Lin'."
+start_url: /table/
+max_steps: 12
+difficulty: medium
+component_type: table
+optimal_steps: 3
+tags: [light-dom, pagination, last-item]
+success_check:
+  type: dom_state
+  params:
+    selector: "paginated-table"
+    attribute: "data-selected-row"
+    equals: "George Lin"

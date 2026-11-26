@@ -1,0 +1,14 @@
+id: modal-submit-002
+goal: "Open the Edit Profile modal, enter 'Jane Doe' as Display Name, then cancel without submitting. Then reopen the modal, enter 'Admin User' as Display Name, and click Save."
+start_url: /modal/
+max_steps: 18
+difficulty: hard
+component_type: modal
+optimal_steps: 8
+tags: [light-dom, modal, cancel-reopen]
+success_check:
+  type: backend_log
+  params:
+    endpoint: /api/submit
+    body_contains:
+      name: "Admin User"

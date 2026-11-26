@@ -1,7 +1,16 @@
+# Example experiment config for running with a real LLM.
+# Copy to config/my-experiment.yaml and fill in your API key.
 tasks_dir: tasks
 app_base_url: http://localhost:5173
 backend_base_url: http://localhost:3100
 output_dir: results/traces
 repeats: 1
 headless: true
-model: mock-do-nothing
+provider: openai
+model: gpt-4o-mini
+observation_mode: a11y_tree
+# api_key: sk-... (or set OPENAI_API_KEY env var)
+temperature: 0
+max_tokens: 1024
+max_cost_usd: 0.50
+capture_screenshots: true

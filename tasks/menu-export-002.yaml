@@ -1,0 +1,14 @@
+id: menu-export-002
+goal: "Open the Actions menu, then click the 'Delete' option (the last item in the menu)."
+start_url: /menu/
+max_steps: 10
+difficulty: easy
+component_type: menu
+optimal_steps: 3
+tags: [shadow-dom, dismissible]
+success_check:
+  type: dom_state
+  params:
+    selector: "dismissible-menu"
+    attribute: "data-last-action"
+    equals: "Delete"

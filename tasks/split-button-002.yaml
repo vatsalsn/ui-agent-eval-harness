@@ -1,0 +1,14 @@
+id: split-button-002
+goal: "Open the split button dropdown and click 'Schedule'."
+start_url: /split-btn/
+max_steps: 10
+difficulty: easy
+component_type: split-button
+optimal_steps: 3
+tags: [shadow-dom, dropdown]
+success_check:
+  type: dom_state
+  params:
+    selector: "split-button"
+    attribute: "data-last-action"
+    equals: "Schedule"

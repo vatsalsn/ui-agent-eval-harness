@@ -19,10 +19,11 @@ import type { TraceLogger } from "../traceLogger.js";
 export interface LoopOptions {
   stepTimeoutMs?: number;
   captureScreenshots?: boolean;
+  maxCostUsd?: number;
 }
 
 export interface LoopResult {
-  reason: "done" | "max_steps" | "timeout" | "error";
+  reason: "done" | "max_steps" | "timeout" | "token_budget" | "error";
   steps: number;
   invalidActions: number;
   tokensIn: number;
@@ -101,6 +102,25 @@ export async function runAgentLoop(
     tokensIn += llmRes.tokensIn;
     tokensOut += llmRes.tokensOut;
     costUsd += llmRes.costUsd;
+
+    // Enforce per-run cost cap (from brief: "add a per-run cost cap")
+    if (options.maxCostUsd !== undefined && costUsd >= options.maxCostUsd) {
+      const overRecord: StepRecord = {
+        step,
+        timestamp: new Date().toISOString(),
+        observationSummary: `${observation.mode} @ ${observation.url}`,
+        action: null,
+        validAction: false,
+        error: `Cost cap exceeded: $${costUsd.toFixed(4)} >= $${options.maxCostUsd.toFixed(4)}`,
+        latencyMs: Date.now() - stepStart,
+        tokensIn: llmRes.tokensIn,
+        tokensOut: llmRes.tokensOut,
+        costUsd: llmRes.costUsd,
+      };
+      logger.logStep(overRecord);
+      reason = "token_budget";
+      break;
+    }
 
     // Validate the returned action against our strict Zod schema
     const candidate = llmRes.action ?? (() => {

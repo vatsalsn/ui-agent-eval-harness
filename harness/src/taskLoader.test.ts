@@ -5,10 +5,11 @@ import { join, resolve } from "path";
 import { loadTaskFromFile, loadTasksFromDir } from "./taskLoader.js";
 
 describe("taskLoader", () => {
-  it("loads all 5 M1 tasks from tasks/", () => {
+  it("loads all 15 tasks from tasks/", () => {
     const tasks = loadTasksFromDir(resolve("tasks"));
-    expect(tasks.length).toBe(5);
+    expect(tasks.length).toBe(15);
     expect(tasks.map((t) => t.id)).toContain("select-search-001");
+    expect(tasks.map((t) => t.id)).toContain("modal-submit-003");
   });
 
   it("fails loudly on invalid task YAML", () => {

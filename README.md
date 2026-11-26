@@ -2,7 +2,7 @@
 
 An open-source framework for measuring how reliably LLM-driven browser agents complete realistic UI tasks, and for finding out *where and why* they fail.
 
-> **Status: Milestone 1 of 5 (complete).** 5 Lit test components, 5 YAML tasks, mock backend, Playwright runner, deterministic checkers, trace logger, and MockLLM are implemented and passing in tests. No real LLM calls or benchmark results yet. The checklist below is updated as each piece lands.
+> **Status: Milestone 2 of 5 (code complete, awaiting baseline API run).** Added provider-agnostic `OpenAIAdapter` with per-run cost cap, `config/pricing.yaml`, accessibility-tree/screenshot observers, and 15 total YAML tasks. No real LLM API spend yet; awaiting your approval to run the first baseline into `results/`.
 
 ## Why this exists
 

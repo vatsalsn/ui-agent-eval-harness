@@ -1,0 +1,14 @@
+id: table-select-003
+goal: "In the Team Directory table, click on 'Bella Gomez' (she is on page 1)."
+start_url: /table/
+max_steps: 8
+difficulty: easy
+component_type: table
+optimal_steps: 2
+tags: [light-dom, no-pagination]
+success_check:
+  type: dom_state
+  params:
+    selector: "paginated-table"
+    attribute: "data-selected-row"
+    equals: "Bella Gomez"

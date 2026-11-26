@@ -1,0 +1,14 @@
+id: select-search-003
+goal: "In the Country dropdown, search for 'United' — there will be multiple matches. Choose 'United Kingdom' (not 'United States') and submit the form."
+start_url: /select/
+max_steps: 15
+difficulty: medium
+component_type: select
+optimal_steps: 5
+tags: [light-dom, disambiguation]
+success_check:
+  type: backend_log
+  params:
+    endpoint: /api/submit
+    body_contains:
+      country: "United Kingdom"

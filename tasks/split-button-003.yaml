@@ -1,0 +1,14 @@
+id: split-button-003
+goal: "Click the primary 'Publish' button on the split button (not the dropdown). Do NOT open the dropdown."
+start_url: /split-btn/
+max_steps: 8
+difficulty: easy
+component_type: split-button
+optimal_steps: 2
+tags: [shadow-dom, primary-action]
+success_check:
+  type: dom_state
+  params:
+    selector: "split-button"
+    attribute: "data-last-action"
+    equals: "Publish"

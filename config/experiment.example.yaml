@@ -1,0 +1,7 @@
+tasks_dir: tasks
+app_base_url: http://localhost:5173
+backend_base_url: http://localhost:3100
+output_dir: results/traces
+repeats: 1
+headless: true
+model: mock-do-nothing

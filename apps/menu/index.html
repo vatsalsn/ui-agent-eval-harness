@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dismissible Menu</title>
+  <script type="module" src="./dismissible-menu.ts"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 3rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <h1>File Actions</h1>
+  <dismissible-menu data-app="menu"></dismissible-menu>
+  <!-- Extra content below so agents can scroll the page (menu dismisses on scroll) -->
+  <div style="height:600px; margin-top:2rem; border:1px dashed #ccc; padding:1rem; color:#888;">
+    Scroll area — scrolling dismisses the menu above.
+  </div>
+</body>
+</html>

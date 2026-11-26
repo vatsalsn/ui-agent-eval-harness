@@ -1,0 +1,14 @@
+id: table-paginate-001
+goal: "Navigate to page 2 of the Team Directory table and click 'Alice Chen'."
+start_url: /table/
+max_steps: 10
+difficulty: medium
+component_type: table
+optimal_steps: 3
+tags: [light-dom, pagination]
+success_check:
+  type: dom_state
+  params:
+    selector: "paginated-table"
+    attribute: "data-selected-row"
+    equals: "Alice Chen"

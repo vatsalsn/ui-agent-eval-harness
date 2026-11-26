@@ -1,0 +1,14 @@
+id: select-search-001
+goal: "In the Country dropdown, choose 'Norway' and submit the form."
+start_url: /select/
+max_steps: 12
+difficulty: easy
+component_type: select
+optimal_steps: 4
+tags: [light-dom, keyboard]
+success_check:
+  type: backend_log
+  params:
+    endpoint: /api/submit
+    body_contains:
+      country: "Norway"

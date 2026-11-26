@@ -2,7 +2,7 @@
 
 An open-source framework for measuring how reliably LLM-driven browser agents complete realistic UI tasks, and for finding out *where and why* they fail.
 
-> **Status: Milestone 0 of 5 (design).** This repository currently contains the design only. No code runs yet and **no results have been measured**. The checklist below is updated as each piece lands.
+> **Status: Milestone 1 of 5 (complete).** 5 Lit test components, 5 YAML tasks, mock backend, Playwright runner, deterministic checkers, trace logger, and MockLLM are implemented and passing in tests. No real LLM calls or benchmark results yet. The checklist below is updated as each piece lands.
 
 ## Why this exists
 
@@ -22,13 +22,15 @@ Browser-agent demos are usually anecdotes: one task, one run, one success. That 
 
 See [docs/DESIGN.md](docs/DESIGN.md) for the full design, metrics and evaluation methodology.
 
+> **Note (design.md):** The root-level `design.md` was moved to `docs/DESIGN.md` at the start of M1 to match the planned layout.
+
 ## Planned features
 
-- [ ] Task spec schema and validator (YAML + zod)
-- [ ] Lit / Web Component test apps (5 for M1, 15+ by M3)
-- [ ] Playwright runner with full trace capture
-- [ ] Deterministic success checkers (DOM, URL, storage, backend log)
-- [ ] Provider-agnostic LLM adapter, plus a scripted MockLLM for tests and CI
+- [x] Task spec schema and validator (YAML + zod)
+- [x] Lit / Web Component test apps (5 for M1, 15+ by M3)
+- [x] Playwright runner with full trace capture
+- [x] Deterministic success checkers (DOM, URL, storage, backend log)
+- [x] Provider-agnostic LLM adapter, plus a scripted MockLLM for tests and CI
 - [ ] Observation modes: accessibility tree, simplified DOM, screenshot, screenshot + tree
 - [ ] Repeated-run statistics: Wilson confidence intervals, pass@k, flakiness
 - [ ] Failure taxonomy with a manually validated sample
@@ -41,7 +43,19 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full design, metrics and evaluation
 
 ## Quickstart
 
-TODO. Added when the first runnable milestone lands.
+```bash
+npm install
+npx playwright install chromium
+npm run typecheck
+npm test
+npm run test:e2e
+```
+
+To run the CLI against running `apps` (`npm --workspace=@ui-agent-harness/apps run dev`) and `backend` (`npm --workspace=@ui-agent-harness/backend run start`) servers:
+
+```bash
+npm --workspace=@ui-agent-harness/harness run run-eval -- --config config/experiment.example.yaml
+```
 
 ## Adding a task
 

@@ -1,0 +1,14 @@
+id: modal-submit-001
+goal: "Open the Edit Profile modal, enter 'Test User' as Display Name, and click Save."
+start_url: /modal/
+max_steps: 12
+difficulty: medium
+component_type: modal
+optimal_steps: 4
+tags: [light-dom, modal, focus-trap]
+success_check:
+  type: backend_log
+  params:
+    endpoint: /api/submit
+    body_contains:
+      name: "Test User"
